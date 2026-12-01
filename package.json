@@ -1,0 +1,26 @@
+{
+  "name": "ai-support-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wasl Fiber help-desk bot: answers from the company FAQ with RAG + Claude citations (React + Node)",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "lint": "npm run lint -w client",
+    "build:demo": "npm run build:demo -w client",
+    "deploy": "npm run build:demo && gh-pages -d client/dist -m \"Deploy demo\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "gh-pages": "^6.3.0",
+    "typescript": "~6.0.0"
+  }
+}

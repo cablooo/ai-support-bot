@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Onest', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-mist: #f2f5f7;
+  --color-panel: #ffffff;
+  --color-ink: #0b1b2b;
+  --color-ink-soft: #3a4b5c;
+  --color-muted: #6b7a89;
+  --color-line: #dfe5ea;
+  --color-fiber: #00a3b8;
+  --color-fiber-deep: #00798a;
+  --color-fiber-wash: #dff4f7;
+  --color-glow: #ff8a3d;
+  --color-glow-wash: #fff1e6;
+
+  --animate-in: in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-blink: blink 1s steps(2) infinite;
+
+  @keyframes in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-fiber-wash);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-fiber);
+    outline-offset: 2px;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+}
+
+/* Light "fiber strands" behind the welcome screen */
+.strands {
+  background-image:
+    radial-gradient(1200px 400px at 85% -10%, rgb(0 163 184 / 0.12), transparent 60%),
+    radial-gradient(900px 300px at -10% 110%, rgb(255 138 61 / 0.08), transparent 60%);
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
